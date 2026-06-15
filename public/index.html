@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" href="/icon.svg" />
+  <title>Chore Rota</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>🧹 Chore Rota</h1>
+      <div class="who">
+        <span class="muted">You are</span>
+        <select id="meSelect"></select>
+      </div>
+    </div>
+    <div id="notifyBanner" class="banner hidden">
+      <span>Get notified when a chore gets ticked off.</span>
+      <button id="enableNotify" class="btn small">Turn on notifications</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="mine">My turn</button>
+    <button class="tab" data-tab="all">All chores</button>
+    <button class="tab" data-tab="history">Activity</button>
+  </nav>
+
+  <main>
+    <section id="tab-mine" class="tabpane active">
+      <div id="mineSummary" class="summary"></div>
+      <ul id="mineList" class="chores"></ul>
+      <p id="mineEmpty" class="empty hidden">🎉 Nothing due for you right now.</p>
+    </section>
+
+    <section id="tab-all" class="tabpane">
+      <ul id="allList" class="chores"></ul>
+      <div class="add-card">
+        <h3>Add a chore</h3>
+        <input id="newName" placeholder="e.g. Clean the oven" />
+        <div class="row">
+          <label>Every
+            <input id="newFreq" type="number" min="1" value="7" /> day(s)
+          </label>
+          <label>Starts with
+            <select id="newAssignee"></select>
+          </label>
+        </div>
+        <button id="addChore" class="btn">Add chore</button>
+      </div>
+      <div class="add-card">
+        <h3>Names</h3>
+        <div class="row">
+          <input id="name1" />
+          <input id="name2" />
+        </div>
+        <button id="saveNames" class="btn ghost">Save names</button>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tabpane">
+      <ul id="historyList" class="history"></ul>
+      <p id="historyEmpty" class="empty hidden">No activity yet.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

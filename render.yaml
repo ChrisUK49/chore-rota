@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chore-rota
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Set these in the Render dashboard (they are secrets, not committed):
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: PUSH_CONTACT
+        value: mailto:chris@csnpp.com
